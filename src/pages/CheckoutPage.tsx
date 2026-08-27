@@ -75,7 +75,7 @@ export default function CheckoutPage() {
     e.preventDefault()
     const errs = validate()
     setErrors(errs)
-    if (Object.keys(errs).length > 0) return
+    if (Object.keys(errs).length > 0 || !orderDate) return
 
     const digits = cardNumber.replace(/\s+/g, '')
     const invoice: Invoice = {
